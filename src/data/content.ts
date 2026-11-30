@@ -5,9 +5,9 @@
  */
 
 export const site = {
-  title: "Quincy Iheme — Engineering Leader, Customer-Facing Web & Frontend Platforms",
+  title: "Quincy Iheme — Engineering Leadership | Frontend & Web Platforms | AI-Assisted Delivery",
   description:
-    "Quincy Iheme is an engineering leader for customer-facing web, frontend platforms and AI-assisted delivery. He led three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
+    "Quincy Iheme is an engineering leader for frontend and web platforms, AI-assisted delivery and customer-facing digital experience, who scales teams and develops leaders. He led three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
   updated: "Nov 2026",
 };
 
@@ -18,7 +18,7 @@ export const links = {
 };
 
 export const hero = {
-  label: "Engineering Leader · Customer-Facing Web & Frontend Platforms",
+  label: "Engineering Leadership · Frontend & Web Platforms · AI-Assisted Delivery · Customer-Facing Digital Experience · Scaling Teams & Developing Leaders",
   location: "Cherry Hill, NJ",
   headlineLead: "Engineering ambition",
   headlineAccent: "into operating rhythm.",
