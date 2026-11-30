@@ -18,7 +18,7 @@ export const links = {
 };
 
 export const hero = {
-  label: "Engineering Leadership · Frontend & Web Platforms · AI-Assisted Delivery · Customer-Facing Digital Experience · Scaling Teams & Developing Leaders",
+  label: "Engineering Leadership · Frontend & Web Platforms · AI-Assisted Delivery",
   location: "Cherry Hill, NJ",
   headlineLead: "Engineering ambition",
   headlineAccent: "into operating rhythm.",
