@@ -5,9 +5,9 @@
  */
 
 export const site = {
-  title: "Quincy Iheme — Engineering Leader, Frontend Platforms & Design Systems",
+  title: "Quincy Iheme — Engineering Leadership | Frontend & Web Platforms | AI-Assisted Delivery",
   description:
-    "Quincy Iheme is an engineering leader for frontend platforms, design systems and customer-facing web. He leads three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
+    "Quincy Iheme is an engineering leader for frontend and web platforms, AI-assisted delivery and customer-facing digital experience, who scales teams and develops leaders. He led three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
   updated: "Nov 2026",
 };
 
@@ -18,11 +18,11 @@ export const links = {
 };
 
 export const hero = {
-  label: "Engineering Leader · Frontend Platforms & Design Systems",
+  label: "Engineering Leadership · Frontend & Web Platforms · AI-Assisted Delivery",
   location: "Cherry Hill, NJ",
   headlineLead: "Engineering ambition",
   headlineAccent: "into operating rhythm.",
-  bio: "I'm a senior engineering manager at Comcast. Through tech and team leads, I lead three teams, 20+ engineers, behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other product teams build on. From SDET to senior engineering manager over 12 years, I've learned the job is turning big goals into a rhythm teams can ship on: clear ownership, platform work kept separate from feature delivery, steady releases, and engineers growing into leads.",
+  bio: "I'm an engineering leader for customer-facing web and frontend platforms. Most recently, as a senior engineering manager, I led three teams, 20+ engineers, through tech and team leads, behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other product teams build on. From SDET to senior engineering manager over 12 years, I've learned the job is turning big goals into a rhythm teams can ship on: clear ownership, platform work kept separate from feature delivery, steady releases, and engineers growing into leads.",
   image: "/headshot.jpg",
 };
 
@@ -50,8 +50,8 @@ export const projects: Project[] = [
     badgeTone: "info",
     icon: "layers",
     description:
-      "My teams build and run Xfinity.com's marketing and customer acquisition apps and the shared frontend platform underneath them. I split platform work from feature delivery so the shared platform stayed healthy as features sped up, and turned shared components and utilities into a governed product with docs, triage and a US/India support rotation. We grew Helix, a component library built on Comcast's internal design system, by 10+ production components with CI quality gates and a biweekly release cadence, set up a standing design sync so new features reuse existing components, and stood up an AI delivery team that was an early adopter of AI-native delivery practices.",
-    tags: ["React", "TypeScript", "Redux", "Sitecore", "SolidJS"],
+      "My teams built and ran Xfinity.com's marketing and customer acquisition apps and the shared frontend platform underneath them. We launched the web side of Xfinity StreamStore, which transformed how Xfinity offered and bundled streaming services, and helped relaunch Xfinity Membership. I split platform work from feature delivery so the shared platform stayed healthy as features sped up, and turned shared components and utilities into a governed product with docs, triage and a US/India support rotation. We grew Helix, a component library built on Comcast's internal design system, by 10+ production components with CI quality gates and a biweekly release cadence. On AI, I set my organization's AI engineering guidelines with my leads, rolled out org-mandated spec-driven development (OpenSpec) in about half the repos I owned, and stood up a dedicated AI delivery team that built agent instruction files into the codebase.",
+    tags: ["React", "TypeScript", "Sitecore", "SolidJS", "GitHub Copilot"],
     links: [{ label: "xfinity.com", href: "https://www.xfinity.com" }],
   },
   {
@@ -115,12 +115,14 @@ export const talks: Talk[] = [
     title:
       "Strategies for Continuous Integration and Continuous Deployment at Scale at the Network Edge",
     note: "Presented and published technical paper",
+    href: "https://account.scte.org/documents/4632/2107_Iheme_3568_paper.pdf",
+    linkLabel: "Read paper",
   },
   {
-    year: "2021",
-    event: "BENgineers · Technically Speaking",
-    title: "0 to 100 with GitHub",
-    note: "Hands-on workshop",
+    year: "2020",
+    event: "Black is Tech Conference",
+    title: "0 to 100 with GitHub Pages",
+    note: "Talk and live demo",
     href: "https://youtu.be/UnksJcXt8V8",
     linkLabel: "Watch",
   },
@@ -155,16 +157,17 @@ export const capabilities = [
     title: "Engineering leadership",
     items: [
       "Multi-team leadership and org design",
-      "Hiring and onboarding",
-      "Developing tech and team leads",
+      "Performance management and promotion cases",
+      "Hiring, onboarding and developing tech and team leads",
+      "Distributed teams (US and India)",
       "Product, Design and content partnership",
     ],
   },
   {
     title: "Platform engineering",
     items: [
-      "Frontend architecture and design systems",
-      "Shared components, services, data layer",
+      "Frontend architecture and microfrontends",
+      "Shared component libraries, services, data layer",
       "Governance and support models",
       "CMS integration (Sitecore)",
     ],
@@ -173,8 +176,9 @@ export const capabilities = [
     title: "Product engineering",
     items: [
       "Customer acquisition and conversion",
-      "Buyflow, cart, promotions",
-      "Personalization",
+      "Buyflow, cart, promotions, personalization",
+      "Streaming storefront and bundling (StreamStore)",
+      "Loyalty (Xfinity Membership)",
       "Xfinity Home (home security) and Internet sites",
       "Xfinity app: Swift/iOS features and in-app web views",
     ],
@@ -182,10 +186,10 @@ export const capabilities = [
   {
     title: "Technologies",
     items: [
-      "React, TypeScript, Redux",
+      "React, TypeScript, Zustand and Redux",
       "Sitecore, SolidJS, Astro",
       "CI/CD: GitHub Actions, Cloud Foundry, Concourse, Jenkins",
-      "AI-native delivery",
+      "AI-assisted delivery: GitHub Copilot, OpenCode, OpenSpec",
     ],
   },
 ];
