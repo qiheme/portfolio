@@ -51,7 +51,7 @@ export const projects: Project[] = [
     icon: "layers",
     description:
       "My teams built and ran Xfinity.com's marketing and customer acquisition apps and the shared frontend platform underneath them. We launched the web side of Xfinity StreamStore, which transformed how Xfinity offered and bundled streaming services, and helped relaunch Xfinity Membership. I split platform work from feature delivery so the shared platform stayed healthy as features sped up, and turned shared components and utilities into a governed product with docs, triage and a US/India support rotation. We grew Helix, a component library built on Comcast's internal design system, by 10+ production components with CI quality gates and a biweekly release cadence. On AI, I set my organization's AI engineering guidelines with my leads, rolled out org-mandated spec-driven development (OpenSpec) in about half the repos I owned, and stood up a dedicated AI delivery team that built agent instruction files into the codebase.",
-    tags: ["React", "TypeScript", "Redux", "Sitecore", "SolidJS", "GitHub Copilot"],
+    tags: ["React", "TypeScript", "Sitecore", "SolidJS", "GitHub Copilot"],
     links: [{ label: "xfinity.com", href: "https://www.xfinity.com" }],
   },
   {
@@ -184,7 +184,7 @@ export const capabilities = [
   {
     title: "Technologies",
     items: [
-      "React, TypeScript, Redux",
+      "React, TypeScript, Zustand and Redux",
       "Sitecore, SolidJS, Astro",
       "CI/CD: GitHub Actions, Cloud Foundry, Concourse, Jenkins",
       "AI-assisted delivery: GitHub Copilot, OpenCode, OpenSpec",
