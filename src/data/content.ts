@@ -115,6 +115,8 @@ export const talks: Talk[] = [
     title:
       "Strategies for Continuous Integration and Continuous Deployment at Scale at the Network Edge",
     note: "Presented and published technical paper",
+    href: "https://account.scte.org/documents/4632/2107_Iheme_3568_paper.pdf",
+    linkLabel: "Read paper",
   },
   {
     year: "2021",
