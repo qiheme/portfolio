@@ -5,10 +5,16 @@
  */
 
 export const site = {
+  name: "Quincy Iheme",
+  jobTitle: "Engineering Leader",
   title: "Quincy Iheme — Engineering Leadership | Frontend & Web Platforms | AI-Assisted Delivery",
   description:
     "Quincy Iheme is an engineering leader for frontend and web platforms, AI-assisted delivery and customer-facing digital experience, who scales teams and develops leaders. He led three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
   updated: "Nov 2026",
+  /* 1200×630 social card in public/; regenerate if the headline changes. */
+  ogImage: "/og/home.png",
+  ogImageAlt:
+    "Quincy Iheme, Engineering Leader for Frontend & Web Platforms and AI-Assisted Delivery: Engineering ambition into operating rhythm.",
 };
 
 export const links = {
@@ -23,7 +29,6 @@ export const hero = {
   headlineLead: "Engineering ambition",
   headlineAccent: "into operating rhythm.",
   bio: "I'm an engineering leader for customer-facing web and frontend platforms. Most recently, as a senior engineering manager, I led three teams, 20+ engineers, through tech and team leads, behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other product teams build on. From SDET to senior engineering manager over 12 years, I've learned the job is turning big goals into a rhythm teams can ship on: clear ownership, platform work kept separate from feature delivery, steady releases, and engineers growing into leads.",
-  image: "/headshot.jpg",
 };
 
 export const stats = [
