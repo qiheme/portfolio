@@ -5,9 +5,9 @@
  */
 
 export const site = {
-  title: "Quincy Iheme — Engineering Leader, Frontend Platforms & Design Systems",
+  title: "Quincy Iheme — Engineering Leader, Customer-Facing Web & Frontend Platforms",
   description:
-    "Quincy Iheme is an engineering leader for frontend platforms, design systems and customer-facing web. He led three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
+    "Quincy Iheme is an engineering leader for customer-facing web, frontend platforms and AI-assisted delivery. He led three teams (20+ engineers) behind Xfinity.com's marketing and customer acquisition experiences and the shared frontend platform other teams build on.",
   updated: "Nov 2026",
 };
 
@@ -18,7 +18,7 @@ export const links = {
 };
 
 export const hero = {
-  label: "Engineering Leader · Frontend Platforms & Design Systems",
+  label: "Engineering Leader · Customer-Facing Web & Frontend Platforms",
   location: "Cherry Hill, NJ",
   headlineLead: "Engineering ambition",
   headlineAccent: "into operating rhythm.",
@@ -50,8 +50,8 @@ export const projects: Project[] = [
     badgeTone: "info",
     icon: "layers",
     description:
-      "My teams built and ran Xfinity.com's marketing and customer acquisition apps and the shared frontend platform underneath them. I split platform work from feature delivery so the shared platform stayed healthy as features sped up, and turned shared components and utilities into a governed product with docs, triage and a US/India support rotation. We grew Helix, a component library built on Comcast's internal design system, by 10+ production components with CI quality gates and a biweekly release cadence, set up a standing design sync so new features reuse existing components, and stood up an AI delivery team that was an early adopter of AI-native delivery practices.",
-    tags: ["React", "TypeScript", "Redux", "Sitecore", "SolidJS"],
+      "My teams built and ran Xfinity.com's marketing and customer acquisition apps and the shared frontend platform underneath them. We launched the web side of Xfinity StreamStore, which transformed how Xfinity offered and bundled streaming services, and helped relaunch Xfinity Membership. I split platform work from feature delivery so the shared platform stayed healthy as features sped up, and turned shared components and utilities into a governed product with docs, triage and a US/India support rotation. We grew Helix, a component library built on Comcast's internal design system, by 10+ production components with CI quality gates and a biweekly release cadence. On AI, I set my organization's AI engineering guidelines with my leads, rolled out org-mandated spec-driven development (OpenSpec) in about half the repos I owned, and stood up a dedicated AI delivery team that built agent instruction files into the codebase.",
+    tags: ["React", "TypeScript", "Redux", "Sitecore", "SolidJS", "GitHub Copilot"],
     links: [{ label: "xfinity.com", href: "https://www.xfinity.com" }],
   },
   {
@@ -155,16 +155,17 @@ export const capabilities = [
     title: "Engineering leadership",
     items: [
       "Multi-team leadership and org design",
-      "Hiring and onboarding",
-      "Developing tech and team leads",
+      "Performance management and promotion cases",
+      "Hiring, onboarding and developing tech and team leads",
+      "Distributed teams (US and India)",
       "Product, Design and content partnership",
     ],
   },
   {
     title: "Platform engineering",
     items: [
-      "Frontend architecture and design systems",
-      "Shared components, services, data layer",
+      "Frontend architecture and microfrontends",
+      "Shared component libraries, services, data layer",
       "Governance and support models",
       "CMS integration (Sitecore)",
     ],
@@ -173,8 +174,9 @@ export const capabilities = [
     title: "Product engineering",
     items: [
       "Customer acquisition and conversion",
-      "Buyflow, cart, promotions",
-      "Personalization",
+      "Buyflow, cart, promotions, personalization",
+      "Streaming storefront and bundling (StreamStore)",
+      "Loyalty (Xfinity Membership)",
       "Xfinity Home (home security) and Internet sites",
       "Xfinity app: Swift/iOS features and in-app web views",
     ],
@@ -185,7 +187,7 @@ export const capabilities = [
       "React, TypeScript, Redux",
       "Sitecore, SolidJS, Astro",
       "CI/CD: GitHub Actions, Cloud Foundry, Concourse, Jenkins",
-      "AI-native delivery",
+      "AI-assisted delivery: GitHub Copilot, OpenCode, OpenSpec",
     ],
   },
 ];
