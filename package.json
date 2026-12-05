@@ -39,7 +39,6 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@q-labs/cobalt": "^0.4.0",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {

@@ -33,14 +33,17 @@ const dropCobaltFontImport = {
 }
 
 // https://astro.build/config
-// Fully static with no adapter: Vercel builds this with its Astro preset and
-// serves dist/, which lets vercel.json apply the security and caching headers.
-// Web Analytics loads through <Analytics /> in Layout.astro instead.
+// Fully static with no adapter. GitHub Actions builds dist/ and deploys it to
+// Netlify prebuilt; public/_headers sets the security and caching headers.
 export default defineConfig({
   site: 'https://www.quincyihe.me',
   output: 'static',
   trailingSlash: 'never',
   build: {
+    // /blog is written as blog.html, not blog/index.html. Netlify answers a
+    // folder with a redirect to /blog/, which would contradict the canonical
+    // URLs (trailingSlash: 'never'). A file is served at /blog as it is.
+    format: 'file',
     // Keep all CSS in external files so the CSP can stay at style-src 'self'.
     inlineStylesheets: 'never',
   },

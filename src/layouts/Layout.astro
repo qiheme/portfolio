@@ -8,9 +8,9 @@ import "../styles/global.css";
 import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url";
 import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import { getImage } from "astro:assets";
-import Analytics from "@vercel/analytics/astro";
 import headshot from "../assets/headshot.jpg";
 import { site, links } from "../data/content";
+import { canonicalPath } from "../lib/urls";
 
 interface Props {
   title?: string;
@@ -37,7 +37,7 @@ const {
   ogTitle = title,
   ogType = "website",
   ogImage = site.ogImage,
-  canonical = new URL(Astro.url.pathname, Astro.site).href,
+  canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site).href,
   publishedTime,
   modifiedTime,
   noindex = false,
@@ -117,6 +117,5 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
-    <Analytics />
   </body>
 </html>
