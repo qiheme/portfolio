@@ -1,10 +1,10 @@
 ---
-title: "Launch Day: What Shipping GTA VI Might Look Like From the Inside"
-description: "An engineering leader’s read on the GTA VI launch: what the weeks before, launch day and the days after likely look like behind the scenes."
+title: 'Launch Day: What Shipping GTA VI Might Look Like From the Inside'
+description: 'An engineering leader’s read on the GTA VI launch: what the weeks before, launch day and the days after likely look like behind the scenes.'
 pubDate: 2026-11-19
-tags: ["Engineering leadership"]
-ogImage: "/og/launch-day-gta-vi.png"
-linkedinUrl: "https://www.linkedin.com/pulse/launch-day-what-shipping-gta-vi-might-look-like-from-inside-iheme-83zxc/"
+tags: ['Engineering leadership']
+ogImage: '/og/launch-day-gta-vi.png'
+linkedinUrl: 'https://www.linkedin.com/pulse/launch-day-what-shipping-gta-vi-might-look-like-from-inside-iheme-83zxc/'
 draft: false
 ---
 
@@ -76,4 +76,4 @@ What's the launch you'll never forget?
 
 ---
 
-*Author's note: I have no affiliation with Rockstar Games, Take-Two Interactive or Sony. This is my read of public information, and the views are my own.*
+_Author's note: I have no affiliation with Rockstar Games, Take-Two Interactive or Sony. This is my read of public information, and the views are my own._

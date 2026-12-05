@@ -60,15 +60,15 @@ revenue) off this public site.
 
    ```yaml
    ---
-   title: "10–90 characters. Wraps, never truncated."
-   description: "70–160 characters. Used for the list row, lede, meta description, OG and RSS."
+   title: '10–90 characters. Wraps, never truncated.'
+   description: '70–160 characters. Used for the list row, lede, meta description, OG and RSS.'
    pubDate: 2026-11-19
-   updatedDate: 2026-11-22        # optional; shown only when later than pubDate
-   tags: ["Engineering leadership"] # optional; up to 5, 2–24 chars each. Only the first is shown.
-   ogImage: "/og/<slug>.png"      # optional; falls back to /og/blog-default.png
-   linkedinUrl: "https://…"       # optional; adds "Discuss on LinkedIn ↗" to the article footer
-   canonicalUrl: "https://…"      # optional; only if the canonical copy lives elsewhere
-   draft: true                    # optional; drafts show in `npm run dev` only
+   updatedDate: 2026-11-22 # optional; shown only when later than pubDate
+   tags: ['Engineering leadership'] # optional; up to 5, 2–24 chars each. Only the first is shown.
+   ogImage: '/og/<slug>.png' # optional; falls back to /og/blog-default.png
+   linkedinUrl: 'https://…' # optional; adds "Discuss on LinkedIn ↗" to the article footer
+   canonicalUrl: 'https://…' # optional; only if the canonical copy lives elsewhere
+   draft: true # optional; drafts show in `npm run dev` only
    ---
    ```
 
