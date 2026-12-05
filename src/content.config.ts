@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { z } from 'astro/zod'
 import { glob } from 'astro/loaders'
 
 const blog = defineCollection({
@@ -13,9 +14,9 @@ const blog = defineCollection({
     /** Site-relative 1200×630 PNG, e.g. "/og/launch-day-gta-vi.png". Falls back to the blog default card. */
     ogImage: z.string().startsWith('/').optional(),
     /** Set only when the canonical copy lives elsewhere. Defaults to the post's own URL. */
-    canonicalUrl: z.string().url().optional(),
+    canonicalUrl: z.url().optional(),
     /** LinkedIn post or article for the "Discuss on LinkedIn" link. */
-    linkedinUrl: z.string().url().optional(),
+    linkedinUrl: z.url().optional(),
   }),
 })
 
