@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
+import { dropRemoteFontImports, isCobaltCss } from './src/lib/cobalt.ts'
 
 /**
  * Shiki transformer: label code blocks for screen readers (C9).
@@ -19,6 +20,18 @@ const labelCodeBlocks = {
   },
 }
 
+/**
+ * Vite plugin: strip the Google Fonts import from Cobalt's tokens (see src/lib/cobalt.ts).
+ * @type {import('vite').Plugin}
+ */
+const dropCobaltFontImport = {
+  name: 'drop-cobalt-font-import',
+  enforce: 'pre',
+  transform(code, id) {
+    return isCobaltCss(id) ? { code: dropRemoteFontImports(code), map: null } : undefined
+  },
+}
+
 // https://astro.build/config
 // Fully static with no adapter: Vercel builds this with its Astro preset and
 // serves dist/, which lets vercel.json apply the security and caching headers.
@@ -32,6 +45,7 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   vite: {
+    plugins: [dropCobaltFontImport],
     build: {
       // Never inline fonts or scripts: the CSP allows only same-origin files
       // (font-src 'self', script-src 'self'), not data: URIs or inline <script>.
