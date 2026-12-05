@@ -6,6 +6,10 @@
  * @returns The path without `.html`, `index` or a trailing slash, for example "/blog".
  */
 export function canonicalPath(pathname: string): string {
-  const path = pathname.replace(/(?:\/?index)?\.html$/, '').replace(/\/+$/, '')
+  // `index` counts only as a whole path segment, so a slug like `reindex` keeps it.
+  const path = pathname
+    .replace(/\.html$/, '')
+    .replace(/(^|\/)index$/, '')
+    .replace(/\/+$/, '')
   return path === '' ? '/' : path
 }

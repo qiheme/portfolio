@@ -13,6 +13,15 @@ describe('canonicalPath', () => {
     expect(canonicalPath('/')).toBe('/')
   })
 
+  it('keeps a slug that ends in "index"', () => {
+    expect(canonicalPath('/blog/reindex.html')).toBe('/blog/reindex')
+    expect(canonicalPath('/blog/search-index.html')).toBe('/blog/search-index')
+  })
+
+  it('maps a folder index to the folder', () => {
+    expect(canonicalPath('/blog/index.html')).toBe('/blog')
+  })
+
   it('leaves a clean path alone and drops a trailing slash', () => {
     expect(canonicalPath('/blog')).toBe('/blog')
     expect(canonicalPath('/blog/')).toBe('/blog')
