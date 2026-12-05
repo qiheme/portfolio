@@ -30,6 +30,8 @@ export default defineConfig([
     'drizzle/**',
     'src/routeTree.gen.ts',
     '.vercel/**',
+    // The handbook skills are installed copies; they change in the handbook.
+    '.claude/skills/handbook-*/**',
   ]),
   js.configs.recommended,
   tseslint.configs.recommended,
