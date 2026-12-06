@@ -1,9 +1,12 @@
 # Quincy Iheme — Portfolio
 
-Personal portfolio and blog built with [Astro](https://astro.build/), styled with
-the **Cobalt Design System** tokens. Fully static, deployed to Vercel with no
-adapter: Vercel's Astro preset serves `dist/`, so `vercel.json` can set the
-security and caching headers.
+Personal portfolio and blog at <https://www.quincyihe.me>, built with
+[Astro](https://astro.build/) and styled with the **Cobalt Design System** tokens
+(`@q-labs/cobalt`). Fully static, with no adapter. Vercel builds and hosts it on the
+free Hobby plan; `vercel.json` sets the security and caching headers.
+
+It follows the [Engineering Handbook](https://qiheme.github.io/handbook/)'s Static site
+blueprint. `CLAUDE.md` is the rulebook for people and agents working here.
 
 ## Structure
 
@@ -16,35 +19,78 @@ src/
 ├── content.config.ts  # Blog collection schema (Zod)
 ├── data/content.ts    # All site copy in one place
 ├── layouts/           # Layout.astro (html shell, meta, OG, canonical, JSON-LD, fonts)
-├── lib/blog.ts        # Post queries, draft filtering, dates, reading time, Markdown lint
+├── lib/               # Pure, tested helpers
+│   ├── blog.ts        #   post queries, draft filtering, dates, reading time, Markdown lint, RSS items
+│   ├── urls.ts        #   canonical paths (pages are built as blog.html, served as /blog)
+│   └── cobalt.ts      #   strips the Google Fonts import from Cobalt's tokens
 ├── pages/
 │   ├── index.astro
 │   ├── blog/index.astro       # /blog
 │   ├── blog/[...slug].astro   # /blog/<slug>
 │   ├── 404.astro
 │   ├── robots.txt.ts          # /robots.txt
-│   └── rss.xml.js             # /rss.xml
+│   └── rss.xml.ts             # /rss.xml
 └── styles/
-    ├── tokens.css     # Cobalt tokens (synced to @q-labs/cobalt) + site-only tokens
+    ├── tokens.css     # Overrides of Cobalt tokens + site-only tokens (Cobalt's own come from the package)
     └── global.css     # Reset, shared section/button/tag styles, .prose long-form type
 public/
 ├── og/                # 1200×630 social cards (home.png, blog-default.png, one per post)
 ├── favicon.svg, favicon.ico, apple-touch-icon.png, icon-192/512.png, icon-maskable-512.png
 └── site.webmanifest
+tests/
+├── lib/               # Vitest unit tests for src/lib (100% coverage enforced)
+└── e2e/               # Playwright: the Front-End Checklist spec on every page
 ```
 
 A sitemap (`/sitemap-index.xml`) is generated at build time by `@astrojs/sitemap`.
 
+## Install
+
+Node 24 (`.nvmrc`). `@q-labs/cobalt` is on GitHub Packages, so npm needs a GitHub token
+with `read:packages`. Put this line in your user-level `~/.npmrc`, never in the repo:
+
+```
+//npm.pkg.github.com/:_authToken=<your token>
+```
+
+Then `npm install`. It also installs the git hooks.
+
 ## Commands
 
-| Command           | Action                                                  |
-| ----------------- | ------------------------------------------------------- |
-| `npm install`     | Install dependencies                                    |
-| `npm run dev`     | Start the dev server at `localhost:4321`                |
-| `npm run build`   | Build the production site                               |
-| `npm run preview` | Preview the production build locally                    |
-| `npm run check`   | Type-check `.astro` and `.ts` files                     |
-| `npm run verify`  | Type-check, build, and validate the HTML (what CI runs) |
+| Command                 | Action                                                        |
+| ----------------------- | ------------------------------------------------------------- |
+| `npm run dev`           | Start the dev server at `localhost:4321`                      |
+| `npm run build`         | Build the production site into `dist/`                        |
+| `npm run preview`       | Serve `dist/` locally                                         |
+| `npm run lint`          | ESLint, zero warnings allowed                                 |
+| `npm run typecheck`     | Type-check `.astro` and `.ts` files (`astro check`)           |
+| `npm test`              | Unit tests once                                               |
+| `npm run test:coverage` | Unit tests with the 100% coverage floor (the gate)            |
+| `npm run test:e2e`      | Playwright against the built site (run `npm run build` first) |
+| `npm run validate:html` | Validate the HTML in `dist/`                                  |
+| `npm run verify`        | Type-check, build and validate the HTML                       |
+| `npm run format`        | Prettier on the whole repo                                    |
+
+## Deployment
+
+| What             | When                        | Does                                                                            |
+| ---------------- | --------------------------- | ------------------------------------------------------------------------------- |
+| `ci.yml`         | Every PR and push to master | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance |
+| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `master` to production                 |
+
+Vercel does not wait for CI. Branch protection on `master` (CI required) keeps a red
+build from being merged, and so from reaching production.
+
+Rollback: in Vercel, promote an earlier production deployment.
+
+Vercel writes `NPM_RC` out as an `.npmrc` before it installs. Keep the npmjs line in it: Vercel installs its own build tools from npm ([Vercel docs](https://vercel.com/docs/builds/build-features)).
+
+Tokens. Both are a GitHub token with `read:packages`, so npm can install `@q-labs/cobalt`:
+
+| Where                                                | Name                    | Value                                                                                                                                            |
+| ---------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GitHub: Settings → Secrets → Actions, and Dependabot | `COBALT_PACKAGES_TOKEN` | The token                                                                                                                                        |
+| Vercel: Project → Settings → Environment Variables   | `NPM_RC`                | Three lines: `registry=https://registry.npmjs.org`, the `@q-labs` line from this repo's `.npmrc`, and `//npm.pkg.github.com/:_authToken=<token>` |
 
 ## Editing content
 
@@ -58,6 +104,7 @@ revenue) off this public site.
    Use lowercase kebab-case.
 2. Add frontmatter:
 
+   <!-- prettier-ignore -->
    ```yaml
    ---
    title: "10–90 characters. Wraps, never truncated."
@@ -80,7 +127,8 @@ revenue) off this public site.
 4. Social card (optional): 1200×630 PNG, sRGB, under 300 KB. Keep an 80px side and
    72px top/bottom safe zone. Titles up to 70 characters set at 68px; 71–90 at 56px.
    Save to `public/og/<slug>.png` and set `ogImage`.
-5. Run `npm run build`. A bad frontmatter field fails the build and names the file and field.
+5. Add the post's URL to `PAGES` in `tests/e2e/quality.spec.ts`.
+6. Run `npm run build`. A bad frontmatter field fails the build and names the file and field.
 
 Drafts (`draft: true`) are excluded from production pages, the home teaser, RSS and the
 sitemap. Reading time is `ceil(words / 230)`, with fenced code excluded.
@@ -105,10 +153,13 @@ pieces that matter for this site:
   `astro.config.mjs` keeps scripts, CSS and fonts as files so this holds.
   Images may load from any HTTPS host. Embedded frames are limited to YouTube
   (`youtube-nocookie.com`) and Vimeo; add other embed hosts to `frame-src`.
-  Hosts other than `www.quincyihe.me` (Vercel previews) get a CSP that also
-  allows the Vercel toolbar and preview comments.
-- **Analytics**: Vercel Web Analytics via `@vercel/analytics/astro` (same-origin,
-  so it passes the CSP).
+  Cobalt's tokens import Google Fonts; the build strips that import
+  (`src/lib/cobalt.ts`), since the fonts are self-hosted and the CSP would block it.
+- **Analytics**: Vercel Web Analytics (`<Analytics />` in `Layout.astro`), same-origin, no cookies.
+  The end-to-end suite serves an empty stand-in for its script, which exists only on Vercel.
 - **Accessibility**: skip link, landmarks, one `h1`, visible focus styles,
   reduced-motion support, 0 axe-core violations at desktop and mobile widths.
 - **Other**: custom 404 page, print stylesheet, HTML validation in CI.
+
+`tests/e2e/quality.spec.ts` checks the machine-checkable rules on every page, desktop,
+mobile and WebKit, in CI.

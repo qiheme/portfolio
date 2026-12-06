@@ -1,0 +1,62 @@
+name: Feature
+description: A new user-visible capability
+title: '[<KIND>] '
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The title starts with the kind of work in brackets, then a plain name: `[UI] Flight detail`.
+        Kinds: `[UI]` `[Data]` `[Logic]` `[API]` `[Infra]` `[QA]` `[Content]` `[Docs]` `[DS]`. The issue type is set for you; do not write it in the title.
+
+        Use this for new capabilities visible to end users.
+        For refactors, infrastructure or test work use **Task**. For a bug use **Bug**.
+
+  - type: textarea
+    id: what-and-why
+    attributes:
+      label: What and why
+      description: One paragraph. What does this enable, and why now?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Checklist of what "done" looks like, from a user's perspective.
+      value: |
+        - [ ] User can ...
+        - [ ] When X happens, the system ...
+        - [ ] Edge case: ...
+        - [ ] Tests written first (red -> green -> refactor); 100% coverage on touched files
+        - [ ] README.md and docs/architecture.md updated if behaviour or structure changed
+    validations:
+      required: true
+
+  - type: input
+    id: parent
+    attributes:
+      label: Parent issue
+      description: If this is part of a larger effort, link the parent here and attach this as a sub-issue.
+      placeholder: e.g. #1
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Effort estimate
+      options:
+        - XS - under 2 hours
+        - S - half day
+        - M - one weekend
+        - L - multi-weekend
+        - XL - needs scoping (split into sub-issues)
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+      description: Anything blocking a clean start? Decisions to make first.
