@@ -32,6 +32,15 @@ const PAGES = ['/', '/blog', '/blog/launch-day-gta-vi']
  */
 const INDEXABLE = true
 
+// Vercel serves the Web Analytics script at /_vercel/insights/ only in a
+// deployment. The local preview server answers 404, which the clean-load check
+// would count as a console error, so the test serves an empty script instead.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/_vercel/insights/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
+  )
+})
+
 for (const path of PAGES) {
   test.describe(`front-end checklist: ${path}`, () => {
     // HTML: doctype, charset, viewport, lang, unique-id. CSS: do not disable pinch zoom.
