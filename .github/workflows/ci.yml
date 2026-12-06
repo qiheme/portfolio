@@ -1,15 +1,11 @@
 name: CI
 
-# Lint, types, coverage, build, end-to-end. Also step 1 of 2 for PR previews.
+# Lint, types, coverage, build, end-to-end, handbook conformance.
 #
 # On a pull request this runs the PR's own code (npm ci lifecycle scripts, the
-# build) with a read-only token and no deploy credentials. It hands its build
-# output off as the `preview` artifact; step 2, deploy-preview.yml, picks it up
-# from a workflow_run that always executes master's trusted copy.
-#
-# release.yml is gated on this workflow passing on master, so a commit that fails
-# here is never tagged or deployed. Keep the workflow name "CI": both of the
-# other workflows refer to it by name.
+# build) with a read-only token and no deploy credentials. Deploys are not here:
+# Vercel's Git integration builds every PR as a preview and master as production
+# (see CLAUDE.md, Deviations).
 #
 # Standard: https://qiheme.github.io/handbook/#/standards/ci-cd
 on:
@@ -25,7 +21,7 @@ permissions:
 # A newer push to the same PR supersedes the run still in flight. Runs on master
 # each get a group of their own: a shared group keeps only ONE pending run and
 # replaces the rest even with cancel-in-progress off, so three quick merges
-# would drop the middle one's CI run, and with it the tag release.yml cuts.
+# would drop the middle one's CI run.
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -83,8 +79,8 @@ jobs:
         run: npm run build-storybook --if-present
 
       # End-to-end tests run against the build above (playwright.config.ts
-      # starts a preview server on it). Delete these steps, down to "Stage the
-      # preview", if the repo has no Playwright suite yet.
+      # starts a preview server on it). Delete these steps if the repo has no
+      # Playwright suite yet.
       #
       # If Playwright reports that it does not support the runner's Ubuntu
       # release, bump @playwright/test. Pinning runs-on to an older image is
@@ -124,21 +120,6 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          retention-days: 7
-
-      # The artifact is staged under preview/ so it unpacks to dist/ (a lone
-      # path would be uploaded as its contents). deploy-preview.yml checks for
-      # exactly that layout and refuses anything else.
-      - name: Stage the preview
-        if: github.event_name == 'pull_request'
-        run: mkdir preview && cp -R dist preview/dist
-
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request'
-        with:
-          name: preview
-          path: preview/
-          include-hidden-files: true
           retention-days: 7
 
   # Keeps the repo in step with the Engineering Handbook after the day it was
