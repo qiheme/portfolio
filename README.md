@@ -2,8 +2,8 @@
 
 Personal portfolio and blog at <https://www.quincyihe.me>, built with
 [Astro](https://astro.build/) and styled with the **Cobalt Design System** tokens
-(`@q-labs/cobalt`). Fully static, with no adapter. GitHub Actions builds `dist/` and
-deploys it to Netlify prebuilt; `public/_headers` sets the security and caching headers.
+(`@q-labs/cobalt`). Fully static, with no adapter. Vercel builds and hosts it on the
+free Hobby plan; `vercel.json` sets the security and caching headers.
 
 It follows the [Engineering Handbook](https://qiheme.github.io/handbook/)'s Static site
 blueprint. `CLAUDE.md` is the rulebook for people and agents working here.
@@ -35,7 +35,6 @@ src/
     └── global.css     # Reset, shared section/button/tag styles, .prose long-form type
 public/
 ├── og/                # 1200×630 social cards (home.png, blog-default.png, one per post)
-├── _headers           # Security and cache headers, applied by Netlify
 ├── favicon.svg, favicon.ico, apple-touch-icon.png, icon-192/512.png, icon-maskable-512.png
 └── site.webmanifest
 tests/
@@ -74,25 +73,22 @@ Then `npm install`. It also installs the git hooks.
 
 ## Deployment
 
-Netlify never builds this repo. GitHub Actions does:
+| What             | When                        | Does                                                                            |
+| ---------------- | --------------------------- | ------------------------------------------------------------------------------- |
+| `ci.yml`         | Every PR and push to master | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance |
+| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `master` to production                 |
 
-| Workflow             | When                        | What                                                                                  |
-| -------------------- | --------------------------- | ------------------------------------------------------------------------------------- |
-| `ci.yml`             | Every PR and push to master | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance       |
-| `deploy-preview.yml` | CI passed on a PR           | Deploys the PR's build to `https://pr-<n>--<site>.netlify.app` and comments the link  |
-| `release.yml`        | CI passed on master         | Tags the commit (`v<version>` or `v<version>+<n>`) and deploys that tag to production |
+Vercel does not wait for CI. Branch protection on `master` (CI required) keeps a red
+build from being merged, and so from reaching production.
 
-Rollback: Actions → "Release & Deploy" → Run workflow, with an earlier tag.
+Rollback: in Vercel, promote an earlier production deployment.
 
-The workflows need, under Settings → Secrets and variables → Actions:
+Tokens. Both are a GitHub token with `read:packages`, so npm can install `@q-labs/cobalt`:
 
-| Name                    | Kind     | What                                                                 |
-| ----------------------- | -------- | -------------------------------------------------------------------- |
-| `NETLIFY_AUTH_TOKEN`    | Secret   | A Netlify personal access token                                      |
-| `NETLIFY_SITE_ID`       | Variable | The Netlify project's ID                                             |
-| `COBALT_PACKAGES_TOKEN` | Secret   | A GitHub token with `read:packages`. Also under Dependabot's secrets |
-
-Until the Netlify pair is set, previews are skipped with a notice and the release job fails.
+| Where                                                | Name                    | Value                                                                                                     |
+| ---------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| GitHub: Settings → Secrets → Actions, and Dependabot | `COBALT_PACKAGES_TOKEN` | The token                                                                                                 |
+| Vercel: Project → Settings → Environment Variables   | `NPM_RC`                | An `.npmrc`: the registry line from this repo's `.npmrc`, plus `//npm.pkg.github.com/:_authToken=<token>` |
 
 ## Editing content
 
@@ -148,7 +144,7 @@ pieces that matter for this site:
 - **Icons**: SVG + ICO favicons, Apple touch icon, web app manifest.
 - **Performance**: self-hosted variable fonts (preloaded, `font-display: swap`),
   AVIF/WebP headshot with 1x–3x `srcset`, immutable caching on hashed assets.
-- **Security** (`public/_headers`): CSP that allows only same-origin scripts, styles
+- **Security** (`vercel.json`): CSP that allows only same-origin scripts, styles
   and fonts (no inline `<script>` or `<style>`; inline `style=""` attributes are
   allowed for Shiki code highlighting), HSTS, `X-Frame-Options`,
   `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP.
@@ -157,7 +153,8 @@ pieces that matter for this site:
   (`youtube-nocookie.com`) and Vimeo; add other embed hosts to `frame-src`.
   Cobalt's tokens import Google Fonts; the build strips that import
   (`src/lib/cobalt.ts`), since the fonts are self-hosted and the CSP would block it.
-- **Analytics**: none. Vercel Web Analytics went with the move to Netlify.
+- **Analytics**: Vercel Web Analytics (`<Analytics />` in `Layout.astro`), same-origin, no cookies.
+  The end-to-end suite serves an empty stand-in for its script, which exists only on Vercel.
 - **Accessibility**: skip link, landmarks, one `h1`, visible focus styles,
   reduced-motion support, 0 axe-core violations at desktop and mobile widths.
 - **Other**: custom 404 page, print stylesheet, HTML validation in CI.

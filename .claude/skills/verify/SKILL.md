@@ -49,14 +49,15 @@ For a change users can see: run `npm run test:e2e` (it includes `tests/e2e/quali
 1. **Visual regressions.** For a change meant to look the same (a dependency upgrade, a CSS refactor), screenshot all four pages (`/`, `/blog`, `/blog/<a post>`, `/404`) at 1280×800 and 390×844, before and after, with `reducedMotion: 'reduce'`, and compare pixels. They should be identical. Two regressions this caught once: Astro dropping a space between inline elements, and the CSS minifier dropping `backdrop-filter`.
 2. **Canonical URLs.** `grep -o '<link rel="canonical"[^>]*>' dist/*.html dist/blog/*.html`: no `.html`, no trailing slash except the home page.
 3. **Feeds.** `dist/rss.xml`, `dist/sitemap-0.xml` and `dist/robots.txt` list the expected URLs. A draft post is in none of them.
-4. **No third-party requests.** The console shows no errors and the network panel shows only same-origin requests (the CSP in `public/_headers` allows nothing else). In particular, no request to `fonts.googleapis.com`.
+4. **No third-party requests.** The console shows no errors and the network panel shows only same-origin requests (the CSP in `vercel.json` allows nothing else; the analytics script is same-origin). In particular, no request to `fonts.googleapis.com`.
 5. **Mobile menu.** At 390 wide, the menu button opens and closes the nav, and Escape closes it.
 6. **404 page.** `/no-such-page` on the preview server shows the 404 page with the requested path.
 
 ## What this sandbox cannot do
 
 - WebKit is not installed, so the `webkit` Playwright project only runs in CI.
-- The headers in `public/_headers` are applied by Netlify, not by `astro preview`. Check them on a deploy preview: `curl -sI https://pr-<n>--<site>.netlify.app/ | grep -i -E 'content-security|strict-transport'`.
+- The headers in `vercel.json` are applied by Vercel, not by `astro preview`. Check them on production: `curl -sI https://www.quincyihe.me/ | grep -i -E 'content-security|strict-transport'`. Vercel's preview URLs get the looser CSP for its toolbar (the second CSP block in `vercel.json`).
+- `/_vercel/insights/script.js` (Web Analytics) exists only on Vercel. Locally it is a 404; the end-to-end spec stubs it.
 - Installing `@q-labs/cobalt` needs a GitHub Packages token. Cloud sessions get one through the proxy; a fresh machine needs the line in README.md, "Install".
 
 ## Clean up

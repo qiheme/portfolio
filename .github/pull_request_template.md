@@ -47,7 +47,7 @@
 - [ ] Version bumped (`npm version <patch|minor|major> --no-git-tag-version`) if this is a user-facing change to a deployed app
 - [ ] UI change? Reviewed against the Front-End Checklist; Critical and High findings fixed (say what was reviewed under Verification)
 - [ ] A new route or post? Listed in `PAGES` in `tests/e2e/quality.spec.ts`
-- [ ] A new third-party host (embed, image CDN, script)? Allowed in the CSP in `public/_headers`
+- [ ] A new third-party host (embed, image CDN, script)? Allowed in the CSP in `vercel.json`
 - [ ] No secret, token or private URL is in the diff
 - [ ] Out-of-scope discoveries were filed as issues, not implemented here
 - [ ] `README.md` / `docs/architecture.md` updated where behaviour, structure or setup changed
