@@ -83,12 +83,14 @@ build from being merged, and so from reaching production.
 
 Rollback: in Vercel, promote an earlier production deployment.
 
+Vercel writes `NPM_RC` out as an `.npmrc` before it installs. Keep the npmjs line in it: Vercel installs its own build tools from npm ([Vercel docs](https://vercel.com/docs/builds/build-features)).
+
 Tokens. Both are a GitHub token with `read:packages`, so npm can install `@q-labs/cobalt`:
 
-| Where                                                | Name                    | Value                                                                                                     |
-| ---------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| GitHub: Settings → Secrets → Actions, and Dependabot | `COBALT_PACKAGES_TOKEN` | The token                                                                                                 |
-| Vercel: Project → Settings → Environment Variables   | `NPM_RC`                | An `.npmrc`: the registry line from this repo's `.npmrc`, plus `//npm.pkg.github.com/:_authToken=<token>` |
+| Where                                                | Name                    | Value                                                                                                                                            |
+| ---------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GitHub: Settings → Secrets → Actions, and Dependabot | `COBALT_PACKAGES_TOKEN` | The token                                                                                                                                        |
+| Vercel: Project → Settings → Environment Variables   | `NPM_RC`                | Three lines: `registry=https://registry.npmjs.org`, the `@q-labs` line from this repo's `.npmrc`, and `//npm.pkg.github.com/:_authToken=<token>` |
 
 ## Editing content
 
