@@ -1,3 +1,6 @@
 package-lock.json
 # Installed copies of the handbook skills; they change in the handbook.
 .claude/skills/handbook-*/
+# Vendored skill, pinned in skills-lock.json.
+.claude/skills/modern-web-guidance/
+skills-lock.json
