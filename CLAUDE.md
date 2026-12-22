@@ -42,7 +42,7 @@ src/
 public/           Copied to dist/ as is: icons, social cards, the web app manifest
 tests/            Unit tests (*.test.ts) for src/lib
 tests/e2e/        Playwright specs (*.spec.ts) against the built site
-.claude/skills/   verify (how to prove a change), handbook-audit, handbook-new-project
+.claude/skills/   verify (how to prove a change), handbook-audit, handbook-new-project, modern-web-guidance
 ```
 
 ## 1. Work starts with an issue
@@ -86,6 +86,7 @@ Coverage is a hard floor: **100% lines, branches, functions and statements** of 
 - **Cobalt first.** Cobalt's tokens come from `@q-labs/cobalt/tokens`, imported in `Layout.astro`. Never copy them. `src/styles/tokens.css` holds only overrides (each with its reason) and site-only tokens. Colours come from tokens, not raw hex. The exceptions, each for a reason: the logo's brand colours in `BrandMark.astro` (an SVG that must render alone), the `theme-color` meta (it takes a literal), black in mask gradients (only its alpha is used) and the print stylesheet in `global.css`.
 - **Every export in `src/` has a JSDoc comment**: what it does, and why when that is not obvious. No types in the comment; TypeScript owns them.
 - **UI meets the Front-End Checklist** ([frontendchecklist.io](https://frontendchecklist.io)): Critical rules always, High rules for anything new. `tests/e2e/quality.spec.ts` automates the checkable ones; review the rest with the checklist's MCP server or skills before opening a PR that changes what users see. A new route or post goes into its `PAGES` list.
+- **Browser support:** Baseline Widely available with no fallback. Newly available only behind feature detection with a working fallback. Nothing outside Baseline in core functionality. Before building UI, search the Modern Web Guidance skill (`npx -y modern-web-guidance@latest search "<task>"`), retrieve the guide and follow it. Name the guide ids in the PR. This repo's own rules win where they differ: if Cobalt has the component, use it. The skill is vendored in `.claude/skills/modern-web-guidance/` and pinned in `skills-lock.json`; refresh it with `npx skills update`, never by hand.
 - **`site` in `astro.config.mjs` is the production domain.** Canonical URLs, the sitemap and the feed are built from it.
 - **Anything prefixed `PUBLIC_` is public.** The site has no secrets. Tokens live in GitHub Actions secrets and Vercel's environment variables, never in the repo.
 
