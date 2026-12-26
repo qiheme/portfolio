@@ -136,6 +136,23 @@ sitemap. Reading time is `ceil(words / 230)`, with fenced code excluded.
 If you delete the last post, clear Astro's cache (`rm -rf node_modules/.astro`) before
 a local build. Astro's glob loader keeps the last entry cached when the folder is empty.
 
+## Browser support
+
+The policy uses [Baseline](https://web.dev/baseline), which records when every major browser supports a feature:
+
+- **Widely available:** used freely.
+- **Newly available:** only behind feature detection, with a fallback that works.
+- **Anything else:** never for core functionality.
+
+Before building UI, look up the current way to do it in Google's Modern Web Guidance, and name the guides you followed in the pull request:
+
+```bash
+npx -y modern-web-guidance@latest search "modal dialog"
+npx -y modern-web-guidance@latest retrieve "dialog"
+```
+
+The guides are not copied into this repo. An agent uses the Modern Web Guidance plugin when its session has it, and the commands above when it does not.
+
 ## Front-End Checklist
 
 The site follows [frontendchecklist.io](https://frontendchecklist.io/). The
