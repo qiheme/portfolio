@@ -4,21 +4,20 @@ name: CI
 #
 # On a pull request this runs the PR's own code (npm ci lifecycle scripts, the
 # build) with a read-only token and no deploy credentials. Deploys are not here:
-# Vercel's Git integration builds every PR as a preview and master as production
+# Vercel's Git integration builds every PR as a preview and main as production
 # (see CLAUDE.md, Deviations).
 #
 # Standard: https://qiheme.github.io/handbook/#/standards/ci-cd
 on:
   push:
-    # This repo's default branch is master (see CLAUDE.md, Deviations).
-    branches: [master]
+    branches: [main]
   # Any base branch, so a PR stacked on another feature branch is checked too.
   pull_request:
 
 permissions:
   contents: read
 
-# A newer push to the same PR supersedes the run still in flight. Runs on master
+# A newer push to the same PR supersedes the run still in flight. Runs on main
 # each get a group of their own: a shared group keeps only ONE pending run and
 # replaces the rest even with cancel-in-progress off, so three quick merges
 # would drop the middle one's CI run.

@@ -75,10 +75,10 @@ Then `npm install`. It also installs the git hooks.
 
 | What             | When                        | Does                                                                            |
 | ---------------- | --------------------------- | ------------------------------------------------------------------------------- |
-| `ci.yml`         | Every PR and push to master | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance |
-| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `master` to production                 |
+| `ci.yml`         | Every PR and push to main   | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance |
+| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `main` to production                   |
 
-Vercel does not wait for CI. Branch protection on `master` (CI required) keeps a red
+Vercel does not wait for CI. Branch protection on `main` (CI required) keeps a red
 build from being merged, and so from reaching production.
 
 Rollback: in Vercel, promote an earlier production deployment.

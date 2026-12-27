@@ -74,7 +74,7 @@ Commit each phase: `test(scope): red — …`, `feat(scope): green — …`, `re
 | lint-staged          | pre-commit | `eslint --fix --max-warnings 0` and Prettier on staged files                                                         |
 | typecheck + coverage | pre-push   | `npm run typecheck && npm run test:coverage`                                                                         |
 | CI                   | every PR   | lint → typecheck → coverage → build → HTML validation → end-to-end (Chromium, mobile, WebKit) → handbook conformance |
-| Vercel               | every push | Vercel's Git integration builds each PR as a preview and `master` as production. It does not wait for CI             |
+| Vercel               | every push | Vercel's Git integration builds each PR as a preview and `main` as production. It does not wait for CI               |
 
 Coverage is a hard floor: **100% lines, branches, functions and statements** of `src/lib/`.
 
@@ -100,7 +100,7 @@ Coverage is a hard floor: **100% lines, branches, functions and statements** of 
 
 - **Conventional commits**: `type(scope): description (#issue)`. Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`.
 - The PR title is conventional too. The PR body follows `.github/pull_request_template.md`, including **evidence it works at runtime**: what you ran and what you saw. Green CI is not evidence.
-- **Bump the version** in a user-facing PR: `npm version <patch|minor|major> --no-git-tag-version`. Vercel deploys `master` as it is; there are no release tags.
+- **Bump the version** in a user-facing PR: `npm version <patch|minor|major> --no-git-tag-version`. Vercel deploys `main` as it is; there are no release tags.
 - **Docs parity.** A PR that changes behaviour, structure, setup or conventions updates `README.md` in the same PR.
 - **No new dependency without discussion.** Open an issue first.
 - Before opening the PR, run the `verify` skill (`.claude/skills/verify`).
@@ -113,10 +113,9 @@ The conformance check reads this table. A row whose **Rule** cell holds a rule i
 | Rule               | Standard                                                              | This repo                                                        | Reason                                                                                                                                                                       | Tracking issue |
 | ------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
 | `no-vercel`        | Netlify hosts every site (D1)                                         | Vercel, free Hobby plan                                          | Owner's call, 2026-12-06: stay on Vercel's free plan until a paid plan on Netlify or Vercel is justified. Hobby is for personal, non-commercial use, which this site is      | #57            |
-| `netlify-pipeline` | Built on GitHub Actions; preview and tag-and-deploy release workflows | Vercel's Git integration builds previews and production. No tags | Follows from staying on Vercel. CI still gates the PR, but a push to `master` deploys whether CI passed or not. Protect `master` with the CI checks (#68)                    | #48            |
+| `netlify-pipeline` | Built on GitHub Actions; preview and tag-and-deploy release workflows | Vercel's Git integration builds previews and production. No tags | Follows from staying on Vercel. CI still gates the PR, but a push to `main` deploys whether CI passed or not. Protect `main` with the CI checks (#68)                        | #48            |
 | `security-headers` | `public/_headers`                                                     | `headers` in `vercel.json`                                       | Vercel does not read `_headers`. Same headers and CSP                                                                                                                        | #57            |
 |                    | `engines.node` is `>=24`                                              | `>=24 <25`                                                       | Vercel builds on the newest Node that `engines` allows and ignores the project's Node setting, so `>=24` built on Node 26 while CI used 24. The `engines` check still passes |                |
-|                    | Default branch `main`                                                 | `master`                                                         | Not renamed yet. The workflows name `master`; rename them in the same change                                                                                                 |                |
 |                    | `quality.spec.ts` lists every route                                   | `/404` is not in `PAGES`                                         | It is served with status 404, which Chromium logs as a console error, so the clean-load check can never pass. html-validate checks its markup                                |                |
 |                    | Kit `playwright.config.ts` starts `npm run preview`                   | Adds `--ignore-lock`                                             | Astro 7 backgrounds `astro preview` when it detects an AI agent, and Playwright then sees the server exit                                                                    |                |
 
