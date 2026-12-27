@@ -73,16 +73,17 @@ Then `npm install`. It also installs the git hooks.
 
 ## Deployment
 
-| What             | When                        | Does                                                                                                                                                  |
-| ---------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`         | Every PR and push to master | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance                                                                       |
-| `pr-size.yml`    | Every PR                    | Fails over 400 changed lines or 20 files. A PR that cannot be split says why and gets the label `oversize`. PRs already open on 2026-12-27 are exempt |
-| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `master` to production                                                                                       |
+| What             | When                        | Does                                                                            |
+| ---------------- | --------------------------- | ------------------------------------------------------------------------------- |
+| `ci.yml`         | Every PR and push to master | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance |
+| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `master` to production                 |
 
 Vercel does not wait for CI. Branch protection on `master` (CI required) keeps a red
 build from being merged, and so from reaching production.
 
 Rollback: in Vercel, promote an earlier production deployment.
+
+A second workflow, `pr-size.yml`, fails a PR over 400 changed lines or 20 files. A PR that cannot be split says why and gets the label `oversize`. PRs already open on 2026-12-27 are exempt.
 
 Vercel writes `NPM_RC` out as an `.npmrc` before it installs. Keep the npmjs line in it: Vercel installs its own build tools from npm ([Vercel docs](https://vercel.com/docs/builds/build-features)).
 
