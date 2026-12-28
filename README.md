@@ -83,6 +83,8 @@ build from being merged, and so from reaching production.
 
 Rollback: in Vercel, promote an earlier production deployment.
 
+A second workflow, `pr-size.yml`, fails a PR over 400 changed lines or 20 files. A PR that cannot be split says why and gets the label `oversize`. PRs already open on 2026-12-27 are exempt.
+
 Vercel writes `NPM_RC` out as an `.npmrc` before it installs. Keep the npmjs line in it: Vercel installs its own build tools from npm ([Vercel docs](https://vercel.com/docs/builds/build-features)).
 
 Tokens. Both are a GitHub token with `read:packages`, so npm can install `@q-labs/cobalt`:
