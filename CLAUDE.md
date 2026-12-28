@@ -69,12 +69,13 @@ Commit each phase: `test(scope): red — …`, `feat(scope): green — …`, `re
 
 ## 3. Quality gates
 
-| Gate                 | When       | What                                                                                                                 |
-| -------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| lint-staged          | pre-commit | `eslint --fix --max-warnings 0` and Prettier on staged files                                                         |
-| typecheck + coverage | pre-push   | `npm run typecheck && npm run test:coverage`                                                                         |
-| CI                   | every PR   | lint → typecheck → coverage → build → HTML validation → end-to-end (Chromium, mobile, WebKit) → handbook conformance |
-| Vercel               | every push | Vercel's Git integration builds each PR as a preview and `main` as production. It does not wait for CI               |
+| Gate                 | When                             | What                                                                                                                 |
+| -------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| lint-staged          | pre-commit                       | `eslint --fix --max-warnings 0` and Prettier on staged files                                                         |
+| typecheck + coverage | pre-push                         | `npm run typecheck && npm run test:coverage`                                                                         |
+| CI                   | every PR                         | lint → typecheck → coverage → build → HTML validation → end-to-end (Chromium, mobile, WebKit) → handbook conformance |
+| Vercel               | every PR                         | Vercel's Git integration builds each PR as a preview. `vercel.json` turns it off for `main`                          |
+| Release              | merge to `main`, after CI passes | `release.yml` tags the merge, then deploys that tag to Vercel. An untagged commit never reaches production           |
 
 Coverage is a hard floor: **100% lines, branches, functions and statements** of `src/lib/`.
 
@@ -92,6 +93,7 @@ Coverage is a hard floor: **100% lines, branches, functions and statements** of 
 
 ### Do not break
 
+- **Production deploys only from a tag.** `git.deploymentEnabled` in `vercel.json` stays `false` for `main` and `master`, the branches Vercel could treat as production. Without it, Vercel would publish an untagged commit, whether CI passed or not.
 - **The Content-Security-Policy in `vercel.json` allows only this origin** for scripts, styles and fonts. So: no inline `<script>` or `<style>` (`astro.config.mjs` keeps them as files), no third-party fonts or scripts. Cobalt's tokens `@import` Google Fonts; the build strips it (`src/lib/cobalt.ts`). A new embed or image host is added to the CSP in the same PR. Guarded by the clean-load test in `tests/e2e/quality.spec.ts` (a blocked request is a console error) and `tests/lib/cobalt.test.ts`.
 - **Canonical URLs have no `.html`, no `index` and no trailing slash.** `trailingSlash: 'never'` in `astro.config.mjs` and `vercel.json` keeps the served URL and the canonical the same; `canonicalPath()` normalises the path. Guarded by `tests/lib/urls.test.ts`.
 - **Drafts never reach production**: not on a page, in the feed or in the sitemap. Guarded by `tests/lib/blog.test.ts`.
@@ -100,7 +102,7 @@ Coverage is a hard floor: **100% lines, branches, functions and statements** of 
 
 - **Conventional commits**: `type(scope): description (#issue)`. Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`.
 - The PR title is conventional too. The PR body follows `.github/pull_request_template.md`, including **evidence it works at runtime**: what you ran and what you saw. Green CI is not evidence.
-- **Bump the version** in a user-facing PR: `npm version <patch|minor|major> --no-git-tag-version`. Vercel deploys `main` as it is; there are no release tags.
+- **Bump the version** in a user-facing PR: `npm version <patch|minor|major> --no-git-tag-version`. Every merge is tagged (`v<version>`, or `v<version>+<n>` without a bump) and production deploys that tag.
 - **Docs parity.** A PR that changes behaviour, structure, setup or conventions updates `README.md` in the same PR.
 - **No new dependency without discussion.** Open an issue first.
 - Before opening the PR, run the `verify` skill (`.claude/skills/verify`).
@@ -110,14 +112,14 @@ Coverage is a hard floor: **100% lines, branches, functions and statements** of 
 
 The conformance check reads this table. A row whose **Rule** cell holds a rule id in backticks and whose **Reason** cell is filled in turns that failure into an accepted deviation. Leave Rule empty for a difference the audit does not check. Remove a row when it stops being true.
 
-| Rule               | Standard                                                              | This repo                                                        | Reason                                                                                                                                                                       | Tracking issue |
-| ------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| `no-vercel`        | Netlify hosts every site (D1)                                         | Vercel, free Hobby plan                                          | Owner's call, 2026-12-06: stay on Vercel's free plan until a paid plan on Netlify or Vercel is justified. Hobby is for personal, non-commercial use, which this site is      | #57            |
-| `netlify-pipeline` | Built on GitHub Actions; preview and tag-and-deploy release workflows | Vercel's Git integration builds previews and production. No tags | Follows from staying on Vercel. CI still gates the PR, but a push to `main` deploys whether CI passed or not. Protect `main` with the CI checks (#68)                        | #48            |
-| `security-headers` | `public/_headers`                                                     | `headers` in `vercel.json`                                       | Vercel does not read `_headers`. Same headers and CSP                                                                                                                        | #57            |
-|                    | `engines.node` is `>=24`                                              | `>=24 <25`                                                       | Vercel builds on the newest Node that `engines` allows and ignores the project's Node setting, so `>=24` built on Node 26 while CI used 24. The `engines` check still passes |                |
-|                    | `quality.spec.ts` lists every route                                   | `/404` is not in `PAGES`                                         | It is served with status 404, which Chromium logs as a console error, so the clean-load check can never pass. html-validate checks its markup                                |                |
-|                    | Kit `playwright.config.ts` starts `npm run preview`                   | Adds `--ignore-lock`                                             | Astro 7 backgrounds `astro preview` when it detects an AI agent, and Playwright then sees the server exit                                                                    |                |
+| Rule               | Standard                                                              | This repo                                                                                                                  | Reason                                                                                                                                                                       | Tracking issue |
+| ------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| `no-vercel`        | Netlify hosts every site (D1)                                         | Vercel, free Hobby plan                                                                                                    | Owner's call, 2026-12-06: stay on Vercel's free plan until a paid plan on Netlify or Vercel is justified. Hobby is for personal, non-commercial use, which this site is      | #57            |
+| `netlify-pipeline` | Built on GitHub Actions; preview and tag-and-deploy release workflows | Production is tag-and-deploy (D21) from `release.yml`, with the Vercel CLI. Previews are built by Vercel's Git integration | Follows from staying on Vercel. The audit looks for `netlify.toml` and `deploy-preview.yml`, which a Vercel site does not have                                               | #48            |
+| `security-headers` | `public/_headers`                                                     | `headers` in `vercel.json`                                                                                                 | Vercel does not read `_headers`. Same headers and CSP                                                                                                                        | #57            |
+|                    | `engines.node` is `>=24`                                              | `>=24 <25`                                                                                                                 | Vercel builds on the newest Node that `engines` allows and ignores the project's Node setting, so `>=24` built on Node 26 while CI used 24. The `engines` check still passes |                |
+|                    | `quality.spec.ts` lists every route                                   | `/404` is not in `PAGES`                                                                                                   | It is served with status 404, which Chromium logs as a console error, so the clean-load check can never pass. html-validate checks its markup                                |                |
+|                    | Kit `playwright.config.ts` starts `npm run preview`                   | Adds `--ignore-lock`                                                                                                       | Astro 7 backgrounds `astro preview` when it detects an AI agent, and Playwright then sees the server exit                                                                    |                |
 
 ## 7. Environment gotchas
 
