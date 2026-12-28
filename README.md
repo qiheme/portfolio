@@ -73,26 +73,29 @@ Then `npm install`. It also installs the git hooks.
 
 ## Deployment
 
-| What             | When                        | Does                                                                            |
-| ---------------- | --------------------------- | ------------------------------------------------------------------------------- |
-| `ci.yml`         | Every PR and push to main   | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance |
-| Vercel (Git app) | Every push                  | Builds a preview for each PR and deploys `main` to production                   |
+| What             | When                      | Does                                                                                  |
+| ---------------- | ------------------------- | ------------------------------------------------------------------------------------- |
+| `ci.yml`         | Every PR and push to main | Lint, types, coverage, build, HTML validation, end-to-end, handbook conformance       |
+| `release.yml`    | CI passing on `main`      | Tags the merge, then builds that tag and deploys it to production with the Vercel CLI |
+| Vercel (Git app) | Every PR                  | Builds a preview. `vercel.json` turns it off for `main`                               |
 
-Vercel does not wait for CI. Branch protection on `main` (CI required) keeps a red
-build from being merged, and so from reaching production.
+Production only ever runs a tagged commit. A merge that bumped the version to `1.5.0` is
+tagged `v1.5.0` and gets a GitHub Release. Any other merge is tagged `v1.5.0+1`,
+`v1.5.0+2` and so on.
 
-Rollback: in Vercel, promote an earlier production deployment.
+Rollback: Actions → Release & Deploy → Run workflow → enter an older tag.
 
 A second workflow, `pr-size.yml`, fails a PR over 400 changed lines or 20 files. A PR that cannot be split says why and gets the label `oversize`. PRs already open on 2026-12-27 are exempt.
 
 Vercel writes `NPM_RC` out as an `.npmrc` before it installs. Keep the npmjs line in it: Vercel installs its own build tools from npm ([Vercel docs](https://vercel.com/docs/builds/build-features)).
 
-Tokens. Both are a GitHub token with `read:packages`, so npm can install `@q-labs/cobalt`:
+Tokens. The first two are a GitHub token with `read:packages`, so npm can install `@q-labs/cobalt`:
 
 | Where                                                | Name                    | Value                                                                                                                                            |
 | ---------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | GitHub: Settings → Secrets → Actions, and Dependabot | `COBALT_PACKAGES_TOKEN` | The token                                                                                                                                        |
 | Vercel: Project → Settings → Environment Variables   | `NPM_RC`                | Three lines: `registry=https://registry.npmjs.org`, the `@q-labs` line from this repo's `.npmrc`, and `//npm.pkg.github.com/:_authToken=<token>` |
+| GitHub: Settings → Environments → `production`       | `VERCEL_TOKEN`          | A Vercel access token (Vercel → Account Settings → Tokens). Without it a release is tagged but not deployed                                      |
 
 ## Editing content
 

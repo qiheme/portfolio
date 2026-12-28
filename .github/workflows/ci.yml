@@ -4,8 +4,8 @@ name: CI
 #
 # On a pull request this runs the PR's own code (npm ci lifecycle scripts, the
 # build) with a read-only token and no deploy credentials. Deploys are not here:
-# Vercel's Git integration builds every PR as a preview and main as production
-# (see CLAUDE.md, Deviations).
+# Vercel's Git integration builds every PR as a preview, and release.yml tags
+# main and deploys the tag once this workflow passes.
 #
 # Standard: https://qiheme.github.io/handbook/#/standards/ci-cd
 on:
